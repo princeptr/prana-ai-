@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08131c"><meta name="description" content="PRANA AI helps people understand urban air quality and make safer, lower-emission daily decisions.">
+<title>PRANA AI — Urban Air Intelligence</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">P</span><span>PRANA<span class="brand-light"> AI</span><small>URBAN AIR INTELLIGENCE</small></span></a>
+  <nav><a href="#overview">Overview</a><a href="#planner">Action planner</a><a href="#impact">Impact lab</a></nav>
+  <button class="ghost" id="refreshBtn">↻ Refresh data</button>
+</header>
+<main>
+<section class="hero" id="overview">
+  <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> AIR INTELLIGENCE, MADE PERSONAL</div>
+    <h1>Breathe better.<br><em>Live smarter.</em></h1>
+    <p class="hero-lead">Understand the air around you, protect the people who matter, and make everyday choices that move your city forward.</p>
+    <div class="search-row"><label class="sr-only" for="cityInput">Search city</label><input id="cityInput" value="Indore" placeholder="Search a city, e.g. Indore"><button class="primary" id="searchBtn">Explore city <span>→</span></button></div>
+    <div class="microcopy">Live readings and forecasts when available · Sources shown transparently</div>
+  </div>
+  <div class="hero-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet"><span>✳</span></div><div class="floating-card"><span class="tiny-label">YOUR AIR, YOUR PLAN</span><strong>Make every breath<br>count.</strong><span class="card-line"></span><small>DATA · DECISIONS · IMPACT</small></div><div class="visual-tag">01 / AIR AWARENESS</div></div>
+</section>
+
+<section class="metrics-grid">
+  <article class="metric-card main-metric"><div class="metric-top"><span class="label">LIVE AIR QUALITY</span><span class="live-pill"><i></i> LIVE DATA</span></div><div class="aqi-line"><strong id="aqiValue">—</strong><span id="aqiBand" class="band muted">Awaiting data</span></div><p id="aqiAdvice">Search for a city to load current air-quality readings.</p><div class="metric-foot"><span id="locationLabel">Indore · India</span><span id="updatedAt">Not yet updated</span></div></article>
+  <article class="metric-card"><span class="label">FINE PARTICLES · PM2.5</span><div class="metric-number" id="pm25Value">— <small>µg/m³</small></div><p>Particles small enough to penetrate deep into the lungs.</p><div class="mini-bar"><i id="pm25Bar"></i></div></article>
+  <article class="metric-card"><span class="label">COARSE PARTICLES · PM10</span><div class="metric-number" id="pm10Value">— <small>µg/m³</small></div><p>Dust, pollen and other inhalable particles.</p><div class="mini-bar teal"><i id="pm10Bar"></i></div></article>
+  <article class="metric-card"><span class="label">DATA CONFIDENCE</span><div class="metric-number confidence" id="dataStatus">—</div><p id="dataSource">No readings loaded yet. Values are never fabricated.</p><div class="source-dot"><i></i> SOURCE TRANSPARENCY</div></article>
+</section>
+
+<section class="section-block" id="planner">
+  <div class="section-heading"><div><div class="eyebrow">YOUR NEXT BEST MOVE</div><h2>Personal air action plan<span>.</span></h2></div><p>Recommendations adapt to your local readings and household needs.</p></div>
+  <div class="planner-layout">
+    <article class="panel profile-panel"><div class="panel-title"><span class="icon-box">◎</span><div><h3>Build your profile</h3><p>Tell PRANA what matters to you.</p></div></div>
+      <label for="household">Who are you planning for?</label><select id="household"><option value="general">General household</option><option value="children">Family with children</option><option value="elderly">Older adults</option><option value="respiratory">Someone with respiratory sensitivity</option><option value="outdoor worker">Outdoor worker</option></select>
+      <label for="travel">Usual commute</label><select id="travel"><option>Private car</option><option>Two-wheeler</option><option>Public transport</option><option>Walking or cycling</option><option>Work from home</option></select>
+      <label for="priority">Your main priority</label><select id="priority"><option>Protect my family's health</option><option>Reduce my pollution exposure</option><option>Lower my carbon footprint</option><option>Improve indoor air</option></select>
+      <button class="primary full" id="planBtn">Generate my plan <span>→</span></button>
+    </article>
+    <article class="panel plan-panel"><div class="plan-head"><div><div class="eyebrow">PRANA DECISION ENGINE</div><h3 id="planHeadline">Your plan starts here</h3></div><span class="ai-chip">✦ AI ASSISTED</span></div><p id="planSummary" class="plan-summary">Load local air-quality data and generate a practical plan for your household.</p><div id="planActions" class="action-list"><div class="empty-state">Your personalized actions will appear here.</div></div><div class="why-box"><strong>WHY IT MATTERS</strong><p id="planWhy">PRANA explains the reasoning behind each recommendation, not just what to do.</p></div><div id="planMode" class="mode-note">Guidance engine ready</div></article>
+  </div>
+</section>
+
+<section class="section-block forecast-section">
+  <div class="section-heading"><div><div class="eyebrow">LOOK AHEAD</div><h2>Air quality timeline<span>.</span></h2></div><p>Forecast values are model estimates, not guarantees.</p></div>
+  <article class="panel forecast-panel"><div class="forecast-top"><div><h3>Next available hours</h3><p id="forecastCaption">Hourly forecast will appear after data loads.</p></div><span class="forecast-key"><i></i> AQI trend</span></div><div id="forecastChart" class="chart"><div class="empty-state">No forecast loaded yet.</div></div></article>
+</section>
+
+<section class="section-block" id="impact">
+  <div class="section-heading"><div><div class="eyebrow">SMALL CHOICES, COLLECTIVE CHANGE</div><h2>Community impact lab<span>.</span></h2></div><p>Explore illustrative emissions savings from shared mobility.</p></div>
+  <div class="impact-layout">
+    <article class="panel impact-controls"><h3>What if your commute changed?</h3><p>Adjust the scenario to estimate avoided car travel.</p>
+      <label for="peopleRange">People sharing one ride <strong id="peopleOut">3 people</strong></label><input id="peopleRange" type="range" min="2" max="5" value="3">
+      <label for="distanceRange">One-way commute distance <strong id="distanceOut">10 km</strong></label><input id="distanceRange" type="range" min="2" max="40" value="10">
+      <label for="daysRange">Commute days per week <strong id="daysOut">5 days</strong></label><input id="daysRange" type="range" min="1" max="7" value="5">
+      <div class="assumption">Illustrative assumption: 0.17 kg CO₂ per car-kilometre and one shared car instead of one car per person. Actual emissions vary by vehicle, fuel and traffic.</div>
+    </article>
+    <article class="panel impact-result"><div class="eyebrow">ESTIMATED AVOIDED EMISSIONS</div><div class="impact-number" id="co2Value">—<small>kg CO₂ / week</small></div><p id="impactText">Change the sliders to explore your scenario.</p><div class="impact-equation" id="equation">Scenario calculations appear here.</div><span class="estimate-tag">ESTIMATE · NOT A MEASURED REDUCTION</span></article>
+  </div>
+</section>
+
+<section class="section-block mission-section">
+  <div class="section-heading"><div><div class="eyebrow">MAKE IT A MOVEMENT</div><h2>Clean-air missions<span>.</span></h2></div><p>Choose a practical action. Track your own contribution.</p></div>
+  <div class="mission-grid" id="missionGrid">
+    <button class="mission-card" data-mission="carpool"><span>↗</span><strong>Share a ride</strong><small>Replace one solo car trip with a shared ride.</small><b>+ 20 points</b></button>
+    <button class="mission-card" data-mission="idle"><span>◉</span><strong>Stop engine idling</strong><small>Switch off the engine when safely parked.</small><b>+ 10 points</b></button>
+    <button class="mission-card" data-mission="energy"><span>ϟ</span><strong>Save home energy</strong><small>Turn off unused lights and appliances.</small><b>+ 10 points</b></button>
+    <button class="mission-card" data-mission="indoor"><span>⌂</span><strong>Clear indoor sources</strong><small>Avoid indoor smoke, incense and candles.</small><b>+ 15 points</b></button>
+  </div>
+  <div class="mission-score"><span>YOUR COMMUNITY ACTION SCORE</span><strong id="missionScore">0 <small>PTS</small></strong><button class="text-button" id="resetMissions">Reset demo score</button></div>
+</section>
+
+<section class="section-block assistant-section">
+  <div class="assistant-card"><div><div class="eyebrow">ASK PRANA</div><h2>One city. A thousand questions.</h2><p>Ask about your readings, indoor air, daily routines or lower-emission choices.</p></div><div class="chat-area"><div id="chatMessages" class="chat-messages"><div class="chat-bubble bot">Hi, I'm PRANA. Ask me how to make a safer, more air-aware choice today.</div></div><form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Ask PRANA a question</label><input id="chatInput" maxlength="500" placeholder="e.g. How should I plan my child's outdoor play?" required><button class="primary" type="submit">Ask <span>→</span></button></form><small class="chat-note">AI guidance is informational and does not replace local public-health advice or medical care.</small></div></div>
+</section>
+</main>
+<footer><a class="brand footer-brand" href="#"><span class="brand-mark">P</span><span>PRANA<span class="brand-light"> AI</span><small>URBAN AIR INTELLIGENCE</small></span></a><p>Built for healthier choices and cleaner communities.</p><span>Data: Open-Meteo · AI: Optional Gemini API</span></footer>
+</div>
+<div id="toast" role="status" aria-live="polite" class="toast"></div>
+<script src="/app.js" defer></script>
+</body></html>
